@@ -1,54 +1,82 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
+
+type Theme = "light" | "dark" | "system";
 
 interface ThemeContextType {
+  theme: Theme;
   isDark: boolean;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  isDark: true,
+  theme: "light",
+  isDark: false,
   toggleTheme: () => {},
+  setTheme: () => {},
 });
 
 export const useTheme = () => useContext(ThemeContext);
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isDark, setIsDark] = useState(true);
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [isDark, setIsDark] = useState<boolean>(false);
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") {
-      setIsDark(false);
-      document.documentElement.classList.remove("dark");
-      document.body.classList.add("light-theme");
-      document.body.classList.remove("bg-dark", "text-white");
-      document.body.classList.add("bg-light", "text-dark");
+  const applyTheme = useCallback((targetTheme: Theme) => {
+    const root = document.documentElement;
+    let effectiveDark = false;
+
+    if (targetTheme === "system") {
+      effectiveDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    } else {
+      effectiveDark = targetTheme === "dark";
+    }
+
+    setIsDark(effectiveDark);
+
+    if (effectiveDark) {
+      root.classList.add("dark");
+      root.classList.remove("light");
+    } else {
+      root.classList.remove("dark");
+      root.classList.add("light");
     }
   }, []);
 
-  const toggleTheme = () => {
-    setIsDark((prev) => {
-      const newTheme = !prev;
-      localStorage.setItem("theme", newTheme ? "dark" : "light");
+  useEffect(() => {
+    // Initial read from localStorage or system preference
+    const savedTheme = localStorage.getItem("portfolio_theme") as Theme | null;
+    const initialTheme: Theme = savedTheme || "light";
+    setThemeState(initialTheme);
+    applyTheme(initialTheme);
 
-      if (newTheme) {
-        document.documentElement.classList.add("dark");
-        document.body.classList.remove("light-theme", "bg-light", "text-dark");
-        document.body.classList.add("bg-dark", "text-white");
-      } else {
-        document.documentElement.classList.remove("dark");
-        document.body.classList.add("light-theme", "bg-light", "text-dark");
-        document.body.classList.remove("bg-dark", "text-white");
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = () => {
+      const currentSaved = localStorage.getItem("portfolio_theme") as Theme | null;
+      if (!currentSaved || currentSaved === "system") {
+        applyTheme("system");
       }
+    };
 
-      return newTheme;
-    });
+    mediaQuery.addEventListener("change", handleSystemChange);
+    return () => mediaQuery.removeEventListener("change", handleSystemChange);
+  }, [applyTheme]);
+
+  const setTheme = (newTheme: Theme) => {
+    setThemeState(newTheme);
+    localStorage.setItem("portfolio_theme", newTheme);
+    applyTheme(newTheme);
+  };
+
+  const toggleTheme = () => {
+    const nextTheme: Theme = isDark ? "light" : "dark";
+    setTheme(nextTheme);
   };
 
   return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, isDark, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Mitul | AI Engineer & Full-Stack Developer",
+  title: "Mitul Mistry — Real-Time Systems & Intelligent Software",
   description:
-    "Portfolio of Mitul — 3rd-year Computer Science Engineering student specializing in AI, Machine Learning, and full-stack development. Explore projects, skills, and experience.",
-  keywords: [
-    "Mitul",
-    "AI Engineer",
-    "Machine Learning",
-    "Full-Stack Developer",
-    "Portfolio",
-    "Computer Science",
-    "React",
-    "Next.js",
-    "Python",
-    "Deep Learning",
-  ],
-  authors: [{ name: "Mitul" }],
-  openGraph: {
-    title: "Mitul | AI Engineer & Full-Stack Developer",
-    description:
-      "Explore the portfolio of Mitul — AI/ML specialist and full-stack developer building innovative solutions.",
-    type: "website",
-  },
+    "Portfolio of Mitul Mistry, Computer Science undergraduate at CHARUSAT University building real-time web applications and machine learning systems.",
 };
 
 export default function RootLayout({
@@ -32,16 +33,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="bg-dark text-white font-body antialiased noise-bg">
+    <html
+      lang="en"
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-[#060608] text-[#F5F1EA] font-body antialiased selection:bg-[#C8B6E2]/30 selection:text-[#F5F1EA]">
         {children}
       </body>
     </html>

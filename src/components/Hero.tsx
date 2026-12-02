@@ -1,179 +1,115 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowDown } from "react-icons/fi";
+import dynamic from "next/dynamic";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import { RESUME_DRIVE_URL } from "../config/resume";
+
+const HeroArtifactStage = dynamic(
+  () => import("./three/HeroArtifactStage"),
+  { ssr: false }
+);
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="spatial-section relative h-[115vh] bg-[#060608] text-[#F5F1EA]"
     >
-      {/* Gradient Orbs */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-float" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-secondary/20 rounded-full blur-[128px] animate-float-delayed" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[160px] animate-float-slow" />
+      <div
+        className="spatial-plane sticky top-0 h-screen flex flex-col justify-between overflow-hidden pt-24 pb-10 sm:pb-12 will-change-transform"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {/* Restrained Atmospheric Lighting */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 50% at 50% 45%, rgba(200, 182, 226, 0.08) 0%, rgba(212, 163, 89, 0.04) 45%, transparent 75%)",
+          }}
+        />
 
-      {/* Floating Geometric Shapes */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute top-20 right-[15%] w-20 h-20 border border-primary/20 rounded-lg opacity-30"
-      />
-      <motion.div
-        animate={{ rotate: -360 }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="absolute bottom-32 left-[10%] w-16 h-16 border border-secondary/20 rounded-full opacity-20"
-      />
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute top-[40%] right-[8%] w-12 h-12 border border-accent/20 opacity-20"
-        style={{ clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)" }}
-      />
+        {/* 3D Dimensional Project Artifacts Field */}
+        <HeroArtifactStage />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-        {/* Status Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-          </span>
-          <span className="text-sm text-gray-300 font-medium">
-            Open to Opportunities
-          </span>
-        </motion.div>
+        {/* Top Editorial Colontitle (No duplicate name) */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#F5F1EA]/60">
+          <span>B.Tech CSE · CGPA 8.80</span>
+          <span>Nadiad, India</span>
+        </div>
 
-        {/* Greeting */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-lg md:text-xl text-gray-400 mb-4 font-mono"
-        >
-          <span className="text-primary">Hello, World!</span> I&apos;m
-        </motion.p>
+        {/* Central Monumental Display Typography */}
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center my-auto py-12 pointer-events-none">
+          <div className="mb-7">
+            <p className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[0.06em] uppercase text-[#F5F1EA] mb-1.5">
+              Mitul Mistry
+            </p>
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#D8A7B1]">
+              COMPUTER SCIENCE · CHARUSAT
+            </p>
+          </div>
 
-        {/* Name - Animated Gradient */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold mb-6 leading-tight"
-        >
-          <span className="gradient-text animate-gradient-x bg-[length:200%_auto]">
-            Mitul
-          </span>
-        </motion.h1>
+          <h1 className="font-serif font-light uppercase text-[3.25rem] sm:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-[-0.02em] text-[#F5F1EA] mb-7">
+            Beyond The
+            <br />
+            <span className="italic text-[#C8B6E2]">Obvious.</span>
+          </h1>
 
-        {/* Typing Animation */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-8 h-[40px] font-heading font-light"
-        >
-          <TypeAnimation
-            sequence={[
-              "AI & Machine Learning Engineer",
-              2000,
-              "Full-Stack Developer",
-              2000,
-              "Deep Learning Researcher",
-              2000,
-              "Building the Future with Code",
-              2000,
-            ]}
-            wrapper="span"
-            speed={40}
-            repeat={Infinity}
-            className="gradient-text-primary"
-          />
-        </motion.div>
+          <p className="text-base sm:text-lg text-[#F5F1EA]/80 max-w-xl mx-auto leading-relaxed mb-5">
+            A curious mind, a technical foundation, and an instinct to explore
+            what comes next.
+          </p>
 
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          3rd-year CSE student crafting intelligent systems at the intersection of
-          {" "}<span className="text-primary font-medium">artificial intelligence</span>,
-          {" "}<span className="text-secondary font-medium">machine learning</span>, and
-          {" "}<span className="text-accent font-medium">modern web technologies</span>.
-        </motion.p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4A359] mb-9">
+            BACKEND ENGINEERING · SOFTWARE DEVELOPMENT · REAL-TIME SYSTEMS · APPLIED ML
+          </p>
 
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <a href="#projects" className="btn-primary group">
-            <span>View Projects</span>
-            <FiArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-          </a>
-          <a href="#contact" className="btn-outline group">
-            <FiDownload className="w-4 h-4 group-hover:scale-110 transition-transform" />
-            <span>Download Resume</span>
-          </a>
-        </motion.div>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pointer-events-auto">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5F1EA] text-[#141418] text-xs font-mono uppercase tracking-wider font-medium hover:bg-[#D8A7B1] transition-colors"
+            >
+              <span>Selected Work</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </a>
 
-        {/* Social Links */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="flex items-center justify-center gap-5"
-        >
-          {[
-            { icon: FiGithub, href: "https://github.com/mitul", label: "GitHub" },
-            { icon: FiLinkedin, href: "https://linkedin.com/in/mitul", label: "LinkedIn" },
-            { icon: FiMail, href: "mailto:mitul@example.com", label: "Email" },
-          ].map((social) => (
-            <motion.a
-              key={social.label}
-              href={social.href}
+            <a
+              href={RESUME_DRIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -3 }}
-              whileTap={{ scale: 0.9 }}
-              className="p-3 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-300"
-              aria-label={social.label}
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-[#F5F1EA]/25 bg-[#060608]/70 text-[#F5F1EA] text-xs font-mono uppercase tracking-wider hover:border-[#C8B6E2] transition-colors"
             >
-              <social.icon className="w-5 h-5" />
-            </motion.a>
-          ))}
-        </motion.div>
-      </div>
+              <FileText className="w-3.5 h-3.5 text-[#D4A359]" />
+              <span>Resume</span>
+            </a>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs text-gray-500 tracking-widest uppercase">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-5 h-8 rounded-full border-2 border-gray-600 flex items-start justify-center p-1"
-        >
-          <motion.div className="w-1 h-2 bg-primary rounded-full" />
-        </motion.div>
-      </motion.div>
+            <a
+              href="https://github.com/Mitul39"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#F5F1EA]/70 hover:text-[#F5F1EA] transition-colors"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/mitul-mistry-560598284/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#F5F1EA]/70 hover:text-[#F5F1EA] transition-colors"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Scroll Anchor */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#F5F1EA]/50">
+          <span>Nadiad, India</span>
+          <span>Scroll to Chapter 01 ↓</span>
+        </div>
+      </div>
     </section>
   );
 }
